@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оформление заказа — Крымская игрушка</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/checkout.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span><a href="/cart">Корзина</a></span><span>Оформление</span></nav>
+    <h1>Оформление заказа</h1>
+    <form class="checkout" id="checkout" novalidate>
+      <div>
+        <section class="panel">
+          <h2>1. Контактные данные</h2>
+          <p class="muted small" id="login-hint">Есть аккаунт? <a href="/login?next=/checkout">Войдите</a>, чтобы заказ сохранился в истории.</p>
+          <div class="form-grid form-grid--2">
+            <div class="field"><label for="name">Имя и фамилия</label><input class="input" id="name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="phone">Телефон</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required></div>
+          </div>
+          <div class="field"><label for="email">E-mail <span class="muted">(для чека и статуса заказа)</span></label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+        </section>
+
+        <section class="panel">
+          <h2>2. Доставка</h2>
+          <div class="field"><label for="zone">Регион</label><select class="select" id="zone" name="zone"></select></div>
+          <div class="field__label" style="margin-bottom:8px">Способ доставки</div>
+          <div class="options" id="methods"></div>
+          <div id="address-block" hidden>
+            <div class="form-grid form-grid--2" style="margin-top:12px">
+              <div class="field"><label for="city">Город / населённый пункт</label><input class="input" id="city" name="city" autocomplete="address-level2"></div>
+              <div class="field"><label for="address" id="address-label">Адрес доставки</label><input class="input" id="address" name="address" autocomplete="street-address"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>3. Оплата</h2>
+          <div class="options">
+            <p>При получении, наличными или картой курьеру либо в пункте выдачи.</p>
+          </div>
+          <div class="field" style="margin-top:16px"><label for="comment">Комментарий к заказу</label><textarea class="textarea" id="comment" name="comment" maxlength="1000" placeholder="Например: удобное время звонка"></textarea></div>
+        </section>
+      </div>
+
+      <aside class="summary">
+        <h2 style="font-size:20px">Ваш заказ</h2>
+        <ul class="mini-items" id="mini-items"></ul>
+        <div class="summary__row"><span>Товары</span><span id="s-subtotal">—</span></div>
+        <div class="summary__row"><span>Доставка</span><span id="s-delivery">—</span></div>
+        <div class="summary__row muted small"><span>Срок</span><span id="s-days">—</span></div>
+        <div class="summary__row summary__total"><span>Итого</span><span id="s-total">—</span></div>
+        <label class="check" style="margin-top:12px"><input type="checkbox" name="consent"><span>Даю <a href="/consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+        <label class="check"><input type="checkbox" name="offer"><span>Принимаю условия <a href="/offer" target="_blank">публичной оферты</a></span></label>
+        <div class="notice notice--err" id="error" hidden></div>
+        <button class="btn btn--block" id="submit">Подтвердить заказ</button>
+      </aside>
+    </form>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

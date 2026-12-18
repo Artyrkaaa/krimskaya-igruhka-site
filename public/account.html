@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Личный кабинет — Крымская игрушка</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/account.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Личный кабинет</span></nav>
+    <h1 id="hello">Личный кабинет</h1>
+    <div class="account">
+      <nav class="account__nav" aria-label="Разделы кабинета">
+        <button data-sec="orders" class="is-active">Мои заказы</button>
+        <button data-sec="profile">Профиль</button>
+        <button data-sec="privacy">Мои данные</button>
+        <button data-sec="logout">Выйти</button>
+      </nav>
+      <div>
+        <section data-panel="orders"><div class="panel"><h2>Мои заказы</h2><div id="orders">Загрузка…</div></div></section>
+        <section data-panel="profile" hidden>
+          <form class="panel" id="profile-form">
+            <h2>Профиль</h2>
+            <div class="form-grid form-grid--2">
+              <div class="field"><label for="p-name">Имя</label><input class="input" id="p-name" name="name" required></div>
+              <div class="field"><label for="p-phone">Телефон</label><input class="input" id="p-phone" name="phone" type="tel"></div>
+            </div>
+            <div class="field"><label for="p-email">E-mail</label><input class="input" id="p-email" disabled></div>
+            <label class="check"><input type="checkbox" name="marketing"><span>Получать новости и скидки на e-mail</span></label>
+            <button class="btn">Сохранить</button>
+          </form>
+        </section>
+        <section data-panel="privacy" hidden>
+          <div class="panel">
+            <h2>Мои персональные данные</h2>
+            <p>По закону № 152-ФЗ «О персональных данных» вы можете в любой момент получить копию своих данных, изменить их или отозвать согласие на обработку.</p>
+            <p><a class="btn btn--outline" href="/api/account/export" download>Скачать мои данные (JSON)</a></p>
+          </div>
+          <form class="panel" id="delete-form">
+            <h2>Отозвать согласие и удалить аккаунт</h2>
+            <p class="muted">Профиль будет удалён, согласие отозвано. Сведения о заказах обезличиваются и хранятся только в объёме, требуемом законодательством о бухучёте.</p>
+            <div class="field" style="max-width:320px"><label for="del-pass">Пароль для подтверждения</label><input class="input" id="del-pass" name="password" type="password" autocomplete="current-password" required></div>
+            <button class="btn" style="background:var(--red)">Удалить аккаунт</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакты — Крымская игрушка</title>
+  <meta name="description" content="Контакты интернет-магазина Крымская игрушка: телефон, e-mail, адрес в Евпатории.">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/pages.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Контакты</span></nav>
+    <section class="page-hero"><h1>Контакты</h1></section>
+    <div class="info-grid info-grid--2" style="margin-bottom:32px">
+      <div>
+        <div class="info-card" style="margin-bottom:16px">
+          <ul class="schedule">
+            <li><span>Телефон</span><a href="tel:+79787184595"><b>+7 (978) 718-45-95</b></a></li>
+            <li><span>Оптовый отдел</span><a href="tel:+79787184594">+7 (978) 718-45-94</a></li>
+            <li><span>E-mail</span><a href="mailto:ippolitovaim@mail.ru">ippolitovaim@mail.ru</a></li>
+            <li><span>Адрес</span><span style="text-align:right">Республика Крым, г. Евпатория,<br>пр-т Красноярский, 8а</span></li>
+            <li><span>Режим работы</span><span>пн–пт 08:00–17:00</span></li>
+          </ul>
+        </div>
+        <iframe class="map" title="Карта: Евпатория, пр-т Красноярский, 8а" loading="lazy" src="https://yandex.ru/map-widget/v1/?text=%D0%95%D0%B2%D0%BF%D0%B0%D1%82%D0%BE%D1%80%D0%B8%D1%8F%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D1%8F%D1%80%D1%81%D0%BA%D0%B8%D0%B9%2C%208%D0%B0&amp;z=16"></iframe>
+      </div>
+      <form class="info-card" id="feedback-form" novalidate>
+        <h2>Напишите нам</h2>
+        <div class="field"><label for="fb-name">Имя</label><input class="input" id="fb-name" name="name" autocomplete="name" required></div>
+        <div class="form-grid form-grid--2">
+          <div class="field"><label for="fb-email">E-mail</label><input class="input" id="fb-email" name="email" type="email" autocomplete="email" required></div>
+          <div class="field"><label for="fb-phone">Телефон <span class="muted">(необязательно)</span></label><input class="input" id="fb-phone" name="phone" type="tel" autocomplete="tel"></div>
+        </div>
+        <div class="field"><label for="fb-topic">Тема</label><select class="select" id="fb-topic" name="topic"><option>Вопрос о товаре</option><option>Оптовый заказ</option><option>Игрушка с логотипом</option><option>Возврат и гарантия</option><option>Другое</option></select></div>
+        <div class="field"><label for="fb-msg">Сообщение</label><textarea class="textarea" id="fb-msg" name="message" required></textarea></div>
+        <label class="check"><input type="checkbox" name="consent"><span>Даю <a href="/consent" target="_blank">согласие на обработку персональных данных</a></span></label>
+        <div class="notice" id="fb-result" hidden></div>
+        <button class="btn">Отправить</button>
+      </form>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог мягких игрушек — Крымская игрушка</title>
+  <meta name="description" content="Каталог мягких игрушек ручной работы: медведи, зайцы, собаки, коты, куклы и подушки.">
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/catalog.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <nav class="breadcrumbs" id="breadcrumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span>Каталог</span></nav>
+    <h1 id="title">Каталог</h1>
+    <div class="chips" id="subcats"></div>
+    <div class="catalog">
+      <aside class="sidebar" id="sidebar" aria-label="Категории и фильтры">
+        <div class="drawer-head"><h2 style="margin:0">Фильтры</h2><button class="icon-btn" id="close-filters" aria-label="Закрыть фильтры"></button></div>
+        <div class="sidebar__box"><h3>Категории</h3><ul class="cat-list" id="cat-list"></ul></div>
+        <form class="sidebar__box" id="filters">
+          <div class="filter">
+            <div class="filter__title">Цена, ₽</div>
+            <div class="price-range">
+              <input class="input" type="number" name="price_min" min="0" inputmode="numeric" placeholder="от" aria-label="Цена от">
+              <span>—</span>
+              <input class="input" type="number" name="price_max" min="0" inputmode="numeric" placeholder="до" aria-label="Цена до">
+            </div>
+          </div>
+          <fieldset class="filter"><legend class="filter__title">Размер</legend><div id="f-size"></div></fieldset>
+          <fieldset class="filter"><legend class="filter__title">Материал</legend><div id="f-material"></div></fieldset>
+          <fieldset class="filter"><legend class="filter__title">Бренд / серия</legend><div id="f-brand"></div></fieldset>
+          <fieldset class="filter"><legend class="filter__title">Возраст ребёнка</legend>
+            <label class="check"><input type="radio" name="age" value="" checked><span>Любой</span></label>
+            <label class="check"><input type="radio" name="age" value="0"><span>С рождения (0+)</span></label>
+            <label class="check"><input type="radio" name="age" value="3"><span>От 3 лет (3+)</span></label>
+          </fieldset>
+          <div class="filter"><label class="check"><input type="checkbox" name="in_stock" value="1"><span>Только в наличии</span></label></div>
+          <button type="button" class="btn btn--ghost btn--block" id="reset-filters">Сбросить фильтры</button>
+          <div class="drawer-foot"><button type="button" class="btn btn--block" id="apply-filters">Показать товары</button></div>
+        </form>
+      </aside>
+      <section>
+        <div class="toolbar">
+          <div class="toolbar__left">
+            <button class="btn btn--ghost btn--sm filters-btn" id="open-filters" type="button">Фильтры</button>
+            <span class="muted" id="total" aria-live="polite"></span>
+          </div>
+          <label><span class="visually-hidden">Сортировка</span>
+            <select class="select" id="sort">
+              <option value="popular">Сначала популярные</option>
+              <option value="new">Сначала новинки</option>
+              <option value="price_asc">Сначала дешевле</option>
+              <option value="price_desc">Сначала дороже</option>
+              <option value="rating">По рейтингу</option>
+              <option value="name">По названию</option>
+            </select>
+          </label>
+        </div>
+        <div class="active-filters" id="active-filters"></div>
+        <div class="grid" id="products"></div>
+        <nav class="pagination" id="pagination" aria-label="Страницы каталога"></nav>
+      </section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

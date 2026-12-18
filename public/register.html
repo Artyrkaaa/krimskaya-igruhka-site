@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Регистрация — Крымская игрушка</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/auth.js" defer></script>
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="container">
+    <form class="auth" id="register-form" novalidate>
+      <h1>Регистрация</h1>
+      <p class="muted small">Аккаунт нужен, чтобы видеть историю заказов и оставлять отзывы. Покупать можно и без регистрации.</p>
+      <div class="field"><label for="name">Имя</label><input class="input" id="name" name="name" autocomplete="given-name" required></div>
+      <div class="field"><label for="email">E-mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="phone">Телефон <span class="muted">(необязательно)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></div>
+      <div class="field"><label for="password">Пароль</label><input class="input" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><span class="muted small">Не менее 8 символов</span></div>
+      <label class="check"><input type="checkbox" name="consent" required><span>Я даю <a href="/consent" target="_blank">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="/privacy" target="_blank">политикой конфиденциальности</a> <span aria-hidden="true" style="color:var(--red)">*</span></span></label>
+      <label class="check"><input type="checkbox" name="marketing"><span>Хочу получать новости и скидки на e-mail (необязательно)</span></label>
+      <div class="notice notice--err" id="error" hidden></div>
+      <button class="btn btn--block">Зарегистрироваться</button>
+      <p class="muted small" style="margin-top:16px;text-align:center">Уже есть аккаунт? <a href="/login">Войти</a></p>
+    </form>
+  </main>
+  <div id="site-footer"></div>
+</body>
+</html>

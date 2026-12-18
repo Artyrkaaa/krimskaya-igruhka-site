@@ -1,0 +1,39 @@
+/* Админ-панель */
+body.admin { background: #f7f5f2; }
+.admin-top { background: #fff; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.admin-top__in { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+.admin-top .logo { margin-right: auto; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.stat { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+.stat b { display: block; font-size: 24px; }
+.stat span { color: var(--muted); font-size: 14px; }
+.admin-bar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.admin-bar .input, .admin-bar .select { width: auto; flex: 1 1 220px; max-width: 360px; }
+.admin-table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; font-size: 14px; }
+.admin-table th, .admin-table td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+.admin-table th { background: var(--soft); font-weight: 700; font-size: 13px; }
+.admin-table img { width: 48px; height: 48px; object-fit: cover; border-radius: 8px; }
+.admin-table tr.is-off td { opacity: .55; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.review-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.review-card__head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin-bottom: 8px; font-size: 14px; }
+.flag { background: #fdf3dc; color: #7a5410; border-radius: 6px; padding: 2px 8px; font-size: 12px; font-weight: 700; }
+.modal { border: 0; border-radius: 16px; padding: 0; width: min(760px, 96vw); max-height: 92vh; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); }
+.modal::backdrop { background: rgba(30, 20, 10, .45); }
+.modal form { display: flex; flex-direction: column; max-height: 92vh; }
+.modal__head, .modal__foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.modal__head h2 { margin: 0; font-size: 20px; }
+.modal__foot { border-top: 1px solid var(--border); border-bottom: 0; justify-content: flex-end; }
+.modal__body { padding: 20px; overflow-y: auto; }
+.thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.thumbs figure { position: relative; margin: 0; width: 84px; height: 84px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+.thumbs img { width: 100%; height: 100%; object-fit: cover; }
+.thumbs button { position: absolute; top: 2px; right: 2px; width: 26px; height: 26px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .65); color: #fff; cursor: pointer; font-size: 14px; }
+.order-items { margin: 0; padding-left: 16px; }
+@media (max-width: 760px) {
+  .admin-table thead { display: none; }
+  .admin-table, .admin-table tbody, .admin-table tr, .admin-table td { display: block; width: 100%; }
+  .admin-table tr { border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .admin-table td { border: 0; padding: 4px 12px; }
+  .admin-table td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); font-size: 13px; }
+}

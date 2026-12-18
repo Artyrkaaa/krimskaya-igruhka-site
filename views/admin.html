@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Админ-панель — Крымская игрушка</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="admin-top">
+    <div class="container admin-top__in">
+      <a class="logo" href="/"><img src="/img/logo.svg" alt="" width="36" height="36"><span><b>Админ-панель</b></span></a>
+      <span class="muted small" id="admin-user"></span>
+      <a class="btn btn--ghost btn--sm" href="/">На сайт</a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="stats" id="stats"></div>
+    <nav class="tabs" role="tablist" id="admin-tabs">
+      <button data-tab="products" class="is-active">Товары</button>
+      <button data-tab="orders">Заказы</button>
+      <button data-tab="reviews">Отзывы</button>
+      <button data-tab="feedback">Обращения</button>
+    </nav>
+    <div id="admin-root"></div>
+  </main>
+  <dialog class="modal" id="product-modal">
+    <form id="product-form" method="dialog" enctype="multipart/form-data">
+      <div class="modal__head"><h2 id="pf-title">Товар</h2><button type="button" class="icon-btn" id="pf-close" aria-label="Закрыть"></button></div>
+      <div class="modal__body">
+        <div class="field"><label for="pf-name">Название *</label><input class="input" id="pf-name" name="name" required></div>
+        <div class="form-grid form-grid--2">
+          <div class="field"><label for="pf-cat">Категория</label><select class="select" id="pf-cat" name="category_id"></select></div>
+          <div class="field"><label for="pf-sku">Артикул</label><input class="input" id="pf-sku" name="sku"></div>
+          <div class="field"><label for="pf-price">Цена, ₽ *</label><input class="input" id="pf-price" name="price" type="number" min="0" step="1" required></div>
+          <div class="field"><label for="pf-old">Старая цена, ₽</label><input class="input" id="pf-old" name="old_price" type="number" min="0" step="1"></div>
+          <div class="field"><label for="pf-stock">Остаток, шт. *</label><input class="input" id="pf-stock" name="stock" type="number" min="0" step="1" required></div>
+          <div class="field"><label for="pf-size">Высота, см</label><input class="input" id="pf-size" name="size_cm" type="number" min="1" step="1"></div>
+          <div class="field"><label for="pf-material">Материал</label><input class="input" id="pf-material" name="material" list="dl-material"></div>
+          <div class="field"><label for="pf-filler">Наполнитель</label><input class="input" id="pf-filler" name="filler" list="dl-filler"></div>
+          <div class="field"><label for="pf-brand">Бренд / серия</label><input class="input" id="pf-brand" name="brand" list="dl-brand"></div>
+          <div class="field"><label for="pf-age">Возраст</label><select class="select" id="pf-age" name="age_min"><option value="0">0+</option><option value="3">3+</option><option value="6">6+</option><option value="12">12+</option></select></div>
+        </div>
+        <div class="field"><label for="pf-desc">Описание</label><textarea class="textarea" id="pf-desc" name="description"></textarea></div>
+        <div class="field"><span class="field__label">Фотографии</span><div class="thumbs" id="pf-images"></div>
+          <input class="input" type="file" name="images" accept="image/jpeg,image/png,image/webp" multiple aria-label="Добавить фото"><span class="muted small">JPG/PNG/WebP до 5 МБ, до 8 файлов за раз. Первое фото — главное.</span></div>
+        <label class="check"><input type="checkbox" name="is_active" checked><span>Показывать на сайте</span></label>
+        <label class="check"><input type="checkbox" name="is_new"><span>Отметка «Новинка»</span></label>
+      </div>
+      <div class="modal__foot"><button type="button" class="btn btn--ghost" id="pf-cancel">Отмена</button><button class="btn" id="pf-save" value="save">Сохранить</button></div>
+    </form>
+  </dialog>
+  <datalist id="dl-material"><option>Плюш</option><option>Искусственный мех</option><option>Велсофт</option><option>Велюр</option><option>Трикотаж</option></datalist>
+  <datalist id="dl-filler"><option>Холлофайбер</option><option>Синтепон</option></datalist>
+  <datalist id="dl-brand"><option>Крымская игрушка</option><option>Морской бриз</option><option>Пуси</option><option>Обнимашки</option><option>Кругляши</option><option>Валики</option><option>Фунт</option></datalist>
+</body>
+</html>
